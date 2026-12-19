@@ -155,7 +155,7 @@ Indexes: `{ date: -1, createdAt: -1 }` and `{ type: 1, category: 1, date: -1 }`.
 | --- | --- | --- |
 | `category` | String | required; one of the 9 expense categories |
 | `month` | String | required; `YYYY-MM` |
-| `limit` | Number | required; `1 ≤ limit ≤ 1,000,000,000`, at most 2 decimals |
+| `limit` | Number | required; `0 < limit ≤ 1,000,000,000`, at most 2 decimals |
 | `createdAt` / `updatedAt` | Date | automatic timestamps |
 
 Unique compound index `{ category: 1, month: 1 }` — one budget per category per month, enforced by the database as well as the controller.
@@ -404,11 +404,11 @@ cd server
 npm test
 ```
 
-| Suite | Focus |
-| --- | --- |
-| `tests/transactions.test.js` | Transaction CRUD, validation rules, month/type/category filters, search (case-insensitive, regex-safe), `limit`, malformed JSON, malformed ids, unknown routes, health check |
-| `tests/budgets.test.js` | Creation, duplicate 409, same category in another month, invalid/income categories, live spent/remaining/percent/status, 80% warning and over-only-above-limit thresholds, limit-only updates, deletes, 404s |
-| `tests/summary.test.js` | Monthly `$facet` totals, category breakdowns, savings rate, budgets, recent five, month isolation, empty month, default month, invalid month, route-order (`/summary` not treated as `:id`) |
+| Suite | Tests | Focus |
+| --- | --- | --- |
+| `tests/transactions.test.js` | 45 | Transaction CRUD, validation rules, month/type/category filters, search (case-insensitive, regex-safe), `limit`, malformed JSON, malformed ids, unknown routes, health check |
+| `tests/budgets.test.js` | 28 | Creation, duplicate 409, same category in another month, invalid/income categories, live spent/remaining/percent/status, 80% warning and over-only-above-limit thresholds, limit-only updates, deletes, 404s |
+| `tests/summary.test.js` | 7 | Monthly `$facet` totals, category breakdowns, savings rate, budgets, recent five, month isolation, empty month, default month, invalid month, route-order (`/summary` not treated as `:id`) |
 
 - Every run boots an isolated in-memory MongoDB via `mongodb-memory-server`; your development database is never touched.
 - If a local `mongod` is available (or `MONGOMS_SYSTEM_BINARY` is set), `tests/helpers.js` reuses it and passes its detected version, so the suite runs offline and without version-conflict warnings. Otherwise mongodb-memory-server downloads a binary automatically.
